@@ -1,0 +1,35 @@
+name: uart-telemetry
+
+services:
+  mysql:
+    image: mysql:8.4@sha256:dda33f32f0a2dce4cdbf3ffc3ea4db2a99d8f3fa4f22ad41986995f5b9fa46e5
+    platform: linux/arm64
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql-root-password
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/001-demo-schema.sql:/docker-entrypoint-initdb.d/001-demo-schema.sql:ro
+    secrets:
+      - mysql-root-password
+      - mysql-demo-password
+    healthcheck:
+      # Use TCP so the temporary socket-only server stays unready. Allow for slow SD cards.
+      test: ["CMD-SHELL", "mysqladmin --protocol=TCP --host=127.0.0.1 --silent ping >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 3s
+      start_period: 1h
+      retries: 60
+
+volumes:
+  mysql-data:
+
+secrets:
+  mysql-root-password:
+    file: ${HOME:?HOME is required}/.config/uart-telemetry/mysql-root-password
+  mysql-demo-password:
+    file: ${HOME:?HOME is required}/.config/uart-telemetry/mysql-demo-password

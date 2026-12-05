@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS `testavimas` CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `testavimas`.`test_lentele` (
+    `ID` INT NOT NULL AUTO_INCREMENT,
+    `DATA` VARCHAR(500),
+    PRIMARY KEY (`ID`)
+) ENGINE = InnoDB;

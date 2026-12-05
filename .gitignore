@@ -31,6 +31,7 @@ data/
 mysql-data/
 dumps/
 *.sql
+!/mysql/001-demo-schema.sql
 *.sql.gz
 *.dump
 *.dump.gz
