@@ -57,6 +57,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/readyz", api.ready)
 	mux.HandleFunc("/measurements", api.measurements)
+	mux.HandleFunc("/measurements/batch", api.measurementBatch)
 	server := http.Server{
 		Addr: ":8080", Handler: mux, ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout: 10 * time.Second, WriteTimeout: 125 * time.Second, IdleTimeout: 60 * time.Second,

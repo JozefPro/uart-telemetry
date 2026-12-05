@@ -119,6 +119,36 @@ The response record has the same fields plus the numeric database `id`. A new
 measurement returns `201`. An identical retry returns `200` with the stored
 record. Reusing the UUID with different values returns `409`.
 
+### POST `/measurements/batch`
+
+Send an `application/json` object of the form `{"measurements":[...]}`. Include
+1–30 objects in the same nine-field format used by `POST /measurements`.
+The body limit is 64 KiB. UUIDs must be unique within the request, including
+when they differ only in letter case.
+
+Success is `200` with `{"records":[...]}` after MySQL commits the transaction.
+Every record has the same nine fields plus the numeric database `id`. The
+records are in request order. Existing identical samples return their original
+IDs. If any UUID belongs to a different measurement, the response is `409`
+and the batch stores zero new rows. Validation errors return `400` before any
+rows are written. After a timeout or `503`, retry with the same UUIDs and data.
+
+The paced Pi benchmark uses one upload worker, a maximum of 10 samples per
+batch, a 3-second deadline for forming a batch, and a 60-second HTTP socket
+timeout. It flushes any partial batch when input ends. Run it on the Pi against
+loopback, or use `--base-url http://127.0.0.1:18080` through the Mac API tunnel.
+
+```sh
+python3 scripts/benchmark-batch.py --seconds 65 --rate 3 --batch-size 10 --flush 3 --timeout 60
+```
+
+The integration test writes synthetic rows through the deployed API and checks
+replays, overlapping requests, and rollback on conflicts.
+
+```sh
+UART_TELEMETRY_TEST_URL=http://127.0.0.1:8080 go test -count=1 -run TestBatchMySQL -v ./...
+```
+
 ### GET `/measurements`
 
 Returns `200` with a JSON array of records in ascending `received_at` order,
@@ -137,6 +167,7 @@ order. This query requests the latest 20 rows within a one-minute window.
 
 `GET /readyz` returns `200` with `{"status":"ready"}` when MySQL responds to a
 ping. Endpoint errors use `{"error":"message"}`. `400` means an invalid
-measurement or query. `405` means an unsupported method. POST returns `413` for
-a body over 4 KiB and `415` for an unsupported content type. A database failure
-returns `503`.
+measurement or query. `405` means an unsupported method. The POST endpoints
+return `413` when the body exceeds their limit (4 KiB for a single measurement
+and 64 KiB for a batch) and `415` for an unsupported content type. A database
+failure returns `503`.

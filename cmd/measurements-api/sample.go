@@ -129,6 +129,10 @@ func (s *sample) validate() (time.Time, error) {
 	return received, nil
 }
 
+func (s sample) insertArgs(received time.Time) []any {
+	return []any{s.SampleID, received, s.AX, s.AY, s.AZ, s.Latitude, s.Longitude, s.EET, s.Satellites}
+}
+
 func equalOptional[T comparable](left, right *T) bool {
 	if left == nil || right == nil {
 		return left == right

@@ -23,6 +23,9 @@ const (
 	maxBodyBytes = 4096
 	queryTimeout = 2 * time.Minute
 	columns      = "id, sample_id, received_at, ax, ay, az, latitude, longitude, eet, satellites"
+	insertPrefix = `INSERT INTO measurements
+		(sample_id, received_at, ax, ay, az, latitude, longitude, eet, satellites) VALUES `
+	insertRow = "(?, ?, ?, ?, ?, ?, ?, ?, ?)"
 )
 
 type measurementAPI struct{ db *sql.DB }
@@ -68,28 +71,41 @@ func (api measurementAPI) measurements(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (api measurementAPI) insert(w http.ResponseWriter, r *http.Request) {
+func jsonBody(w http.ResponseWriter, r *http.Request, maxBytes int64, sizeError string) (io.Reader, bool) {
 	mediaType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
 	if err != nil || mediaType != "application/json" {
 		writeError(w, http.StatusUnsupportedMediaType, "Content-Type must be application/json")
+		return nil, false
+	}
+	if r.ContentLength > maxBytes {
+		writeError(w, http.StatusRequestEntityTooLarge, sizeError)
+		return nil, false
+	}
+	return http.MaxBytesReader(w, r.Body, maxBytes), true
+}
+
+func writeDecodeError(w http.ResponseWriter, err error, sizeError, jsonError string) {
+	var tooLarge *http.MaxBytesError
+	var syntax *json.SyntaxError
+	switch {
+	case errors.As(err, &tooLarge):
+		writeError(w, http.StatusRequestEntityTooLarge, sizeError)
+	case errors.As(err, &syntax), errors.Is(err, io.EOF), errors.Is(err, io.ErrUnexpectedEOF):
+		writeError(w, http.StatusBadRequest, jsonError)
+	default:
+		writeError(w, http.StatusBadRequest, err.Error())
+	}
+}
+
+func (api measurementAPI) insert(w http.ResponseWriter, r *http.Request) {
+	const sizeError = "measurement body exceeds 4096 bytes"
+	body, ok := jsonBody(w, r, maxBodyBytes, sizeError)
+	if !ok {
 		return
 	}
-	if r.ContentLength > maxBodyBytes {
-		writeError(w, http.StatusRequestEntityTooLarge, "measurement body exceeds 4096 bytes")
-		return
-	}
-	input, err := decodeSample(http.MaxBytesReader(w, r.Body, maxBodyBytes))
+	input, err := decodeSample(body)
 	if err != nil {
-		var tooLarge *http.MaxBytesError
-		var syntax *json.SyntaxError
-		switch {
-		case errors.As(err, &tooLarge):
-			writeError(w, http.StatusRequestEntityTooLarge, "measurement body exceeds 4096 bytes")
-		case errors.As(err, &syntax), errors.Is(err, io.EOF), errors.Is(err, io.ErrUnexpectedEOF):
-			writeError(w, http.StatusBadRequest, "invalid JSON measurement")
-		default:
-			writeError(w, http.StatusBadRequest, err.Error())
-		}
+		writeDecodeError(w, err, sizeError, "invalid JSON measurement")
 		return
 	}
 	received, err := input.validate()
@@ -100,10 +116,7 @@ func (api measurementAPI) insert(w http.ResponseWriter, r *http.Request) {
 
 	ctx, cancel := context.WithTimeout(r.Context(), queryTimeout)
 	defer cancel()
-	result, err := api.db.ExecContext(ctx, `INSERT INTO measurements
-		(sample_id, received_at, ax, ay, az, latitude, longitude, eet, satellites)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, input.SampleID, received, input.AX, input.AY,
-		input.AZ, input.Latitude, input.Longitude, input.EET, input.Satellites)
+	result, err := api.db.ExecContext(ctx, insertPrefix+insertRow, input.insertArgs(received)...)
 	if err == nil {
 		id, err := result.LastInsertId()
 		if err != nil {
