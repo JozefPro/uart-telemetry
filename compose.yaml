@@ -25,6 +25,29 @@ services:
       start_period: 1h
       retries: 60
 
+  api:
+    build: .
+    image: uart-telemetry-api:local
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_ADDR: mysql:3306
+      MYSQL_PASSWORD_FILE: /run/secrets/mysql-api-password
+    secrets:
+      - mysql-api-password
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "/measurements-api", "-healthcheck"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 6
+
 volumes:
   mysql-data:
 
@@ -33,3 +56,5 @@ secrets:
     file: ${HOME:?HOME is required}/.config/uart-telemetry/mysql-root-password
   mysql-demo-password:
     file: ${HOME:?HOME is required}/.config/uart-telemetry/mysql-demo-password
+  mysql-api-password:
+    file: ${HOME:?HOME is required}/.config/uart-telemetry/mysql-api-password
