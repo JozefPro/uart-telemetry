@@ -2,6 +2,8 @@
 
 This is an LD3 project for storing and replaying sensor telemetry from a desktop UART client.
 
+See the [JavaFX desktop client](desktop/README.md) for the UART connection, API tunnel, and recording workflow.
+
 ## Start MySQL on the Pi
 
 Use the Pi's rootless Docker context with Docker Compose v2. `compose.yaml` pins an

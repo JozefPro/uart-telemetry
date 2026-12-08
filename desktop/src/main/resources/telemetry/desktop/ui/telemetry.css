@@ -1,0 +1,359 @@
+.root {
+    -telemetry-background: #f3f5f8;
+    -telemetry-panel: #ffffff;
+    -telemetry-border: #dce2eb;
+    -telemetry-text: #1b2636;
+    -telemetry-muted: #506074;
+    -telemetry-control: #fdfdfe;
+    -telemetry-control-border: #d1d9e4;
+    -telemetry-hover: #f0f4fa;
+    -telemetry-input: #f5f7fa;
+    -telemetry-input-border: #e2e7ef;
+    -telemetry-accent: #1465cd;
+    -telemetry-accent-hover: #0b53b5;
+    -telemetry-focus: #1465cd;
+    -telemetry-select: #e6f0ff;
+    -telemetry-select-text: #164c93;
+    -telemetry-status: #eef1f5;
+    -telemetry-error: #fff0ed;
+    -telemetry-error-text: #963825;
+    -telemetry-plot: #fcfdff;
+    -telemetry-grid: #e6ebf2;
+    -telemetry-axis: #acb8c8;
+    -telemetry-ax: #156acd;
+    -telemetry-ay: #c1561c;
+    -telemetry-az: #087f66;
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-base: -telemetry-panel;
+    -fx-background: -telemetry-background;
+    -fx-control-inner-background: -telemetry-input;
+    -fx-accent: -telemetry-accent;
+    -fx-focus-color: -telemetry-focus;
+    -fx-faint-focus-color: transparent;
+    -fx-text-background-color: -telemetry-text;
+}
+
+.root:dark {
+    -telemetry-background: #101721;
+    -telemetry-panel: #192330;
+    -telemetry-border: #303e51;
+    -telemetry-text: #eaf1f9;
+    -telemetry-muted: #aab9cd;
+    -telemetry-control: #202c3c;
+    -telemetry-control-border: #40526a;
+    -telemetry-hover: #29394d;
+    -telemetry-input: #1b2534;
+    -telemetry-input-border: #36445a;
+    -telemetry-accent: #2569c2;
+    -telemetry-accent-hover: #2e76d1;
+    -telemetry-focus: #80b4ff;
+    -telemetry-select: #243e62;
+    -telemetry-select-text: #bbd8ff;
+    -telemetry-status: #253245;
+    -telemetry-error: #432927;
+    -telemetry-error-text: #ffc1b6;
+    -telemetry-plot: #141e2b;
+    -telemetry-grid: #29384d;
+    -telemetry-axis: #677b95;
+    -telemetry-ax: #78b1ff;
+    -telemetry-ay: #ffa77b;
+    -telemetry-az: #62d5b2;
+}
+
+.dashboard-scroll, .dashboard-scroll > .viewport {
+    -fx-background-color: -telemetry-background;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.workspace {
+    -fx-padding: 20 22 20 22;
+    -fx-background-color: -telemetry-background;
+}
+
+.panel {
+    -fx-background-color: -telemetry-panel;
+    -fx-background-radius: 13;
+    -fx-border-color: -telemetry-border;
+    -fx-border-radius: 13;
+}
+
+.toolbar, .terminal-panel, .map-panel, .sensor-panel {
+    -fx-padding: 12 14 12 14;
+}
+
+.gps-card {
+    -fx-padding: 10 12 11 12;
+}
+
+.plot-panel {
+    -fx-padding: 13 14 7 14;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -telemetry-text;
+}
+
+.field-label, .secondary-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: -telemetry-muted;
+}
+
+.button, .combo-box, .theme-toggle {
+    -fx-min-height: 33;
+    -fx-background-color: -telemetry-control;
+    -fx-background-radius: 7;
+    -fx-border-color: -telemetry-control-border;
+    -fx-border-radius: 7;
+}
+
+.button, .theme-toggle {
+    -fx-padding: 5 12 5 12;
+    -fx-text-fill: -telemetry-text;
+}
+
+.button:hover, .combo-box:hover, .theme-toggle:hover {
+    -fx-background-color: -telemetry-hover;
+}
+
+.theme-toggle {
+    -fx-min-height: 27;
+    -fx-font-size: 12px;
+    -fx-padding: 4 9 4 9;
+}
+
+.theme-toggle:selected {
+    -fx-background-color: -telemetry-select;
+    -fx-text-fill: -telemetry-select-text;
+}
+
+.combo-box > .list-cell, .combo-box-popup .list-cell {
+    -fx-text-fill: -telemetry-text;
+}
+
+.combo-box-popup .list-view, .combo-box-popup .list-cell {
+    -fx-background-color: -telemetry-panel;
+}
+
+.combo-box-popup .list-cell:filled:hover, .combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -telemetry-select;
+    -fx-text-fill: -telemetry-select-text;
+}
+
+.combo-box .arrow {
+    -fx-background-color: -telemetry-muted;
+}
+
+.combo-box:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: -telemetry-input;
+}
+
+.combo-box:disabled .list-cell {
+    -fx-opacity: 1;
+    -fx-text-fill: -telemetry-muted;
+}
+
+.button.primary {
+    -fx-min-width: 105;
+    -fx-background-color: -telemetry-accent;
+    -fx-border-color: -telemetry-accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button.primary:hover {
+    -fx-background-color: -telemetry-accent-hover;
+    -fx-border-color: -telemetry-accent-hover;
+}
+
+.button:focused, .combo-box:focused, .text-input:focused, .theme-toggle:focused {
+    -fx-border-color: -telemetry-focus;
+}
+
+.button.primary:focused {
+    -fx-border-color: -telemetry-focus;
+}
+
+.status {
+    -fx-background-color: -telemetry-status;
+    -fx-background-radius: 20;
+    -fx-padding: 4 9 4 9;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -telemetry-muted;
+}
+
+.status:connected {
+    -fx-background-color: -telemetry-select;
+    -fx-text-fill: -telemetry-select-text;
+}
+
+.status:error {
+    -fx-background-color: -telemetry-error;
+    -fx-text-fill: -telemetry-error-text;
+}
+
+.gps-value {
+    -fx-padding: 5 7 5 7;
+    -fx-background-color: -telemetry-input;
+    -fx-background-radius: 6;
+    -fx-border-color: -telemetry-input-border;
+    -fx-border-radius: 6;
+    -fx-font-size: 15px;
+    -fx-text-fill: -telemetry-text;
+}
+
+.terminal {
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 13px;
+    -fx-text-fill: -telemetry-text;
+    -fx-background-color: -telemetry-input;
+    -fx-background-radius: 7;
+    -fx-border-color: -telemetry-input-border;
+    -fx-border-radius: 7;
+}
+
+.terminal .scroll-pane, .terminal .viewport, .terminal .content {
+    -fx-background-color: transparent;
+}
+
+.terminal .content {
+    -fx-padding: 8 9 8 9;
+}
+
+.sensor-viewport, .map-viewport, .map-status, .map-attribution {
+    -fx-background-color: -telemetry-input;
+    -fx-background-radius: 7;
+    -fx-border-color: -telemetry-input-border;
+    -fx-border-radius: 7;
+}
+
+.sensor-viewport .label {
+    -fx-padding: 12;
+    -fx-text-alignment: center;
+}
+
+.map-status, .map-attribution {
+    -fx-text-fill: -telemetry-text;
+    -fx-padding: 5 8 5 8;
+}
+
+.map-attribution {
+    -fx-font-size: 11px;
+    -fx-padding: 3 6 3 6;
+}
+
+.map-attribution:hover, .map-attribution:focused {
+    -fx-text-fill: -telemetry-select-text;
+    -fx-border-color: -telemetry-focus;
+}
+
+.chart {
+    -fx-padding: 5 6 0 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: -telemetry-plot;
+}
+
+.chart-horizontal-grid-lines, .chart-vertical-grid-lines {
+    -fx-stroke: -telemetry-grid;
+}
+
+.chart-horizontal-zero-line, .chart-vertical-zero-line, .axis-tick-mark, .axis-minor-tick-mark {
+    -fx-stroke: -telemetry-axis;
+}
+
+.axis {
+    -fx-tick-label-fill: -telemetry-muted;
+    -fx-tick-label-font-size: 11px;
+}
+
+.axis:bottom {
+    -fx-border-color: -telemetry-axis transparent transparent transparent;
+}
+
+.axis:left {
+    -fx-border-color: transparent -telemetry-axis transparent transparent;
+}
+
+.axis-label {
+    -fx-text-fill: -telemetry-text;
+    -fx-font-size: 12px;
+}
+
+.chart-series-line {
+    -fx-stroke-width: 2;
+}
+
+.chart-line-symbol {
+    -fx-padding: 2 2 2 2;
+    -fx-background-insets: 0;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 1 0 3 0;
+    -fx-hgap: 12;
+}
+
+.chart-legend-item-symbol {
+    -fx-padding: 4 4 4 4;
+    -fx-background-radius: 4;
+}
+
+.chart-legend-item {
+    -fx-text-fill: -telemetry-text;
+}
+
+.default-color0.chart-series-line {
+    -fx-stroke: -telemetry-ax;
+}
+
+.default-color1.chart-series-line {
+    -fx-stroke: -telemetry-ay;
+}
+
+.default-color2.chart-series-line {
+    -fx-stroke: -telemetry-az;
+}
+
+.default-color0.chart-line-symbol {
+    -fx-background-color: -telemetry-ax;
+}
+
+.default-color1.chart-line-symbol {
+    -fx-background-color: -telemetry-ay;
+}
+
+.default-color2.chart-line-symbol {
+    -fx-background-color: -telemetry-az;
+}
+
+.model-control {
+    -fx-background-color: -telemetry-control;
+    -fx-background-radius: 7;
+    -fx-border-color: -telemetry-control-border;
+    -fx-border-radius: 7;
+    -fx-font-size: 11px;
+    -fx-min-height: 25;
+    -fx-padding: 4 6;
+    -fx-text-fill: -telemetry-text;
+}
+
+.model-control:hover {
+    -fx-background-color: -telemetry-hover;
+}
+
+.model-control:selected {
+    -fx-background-color: -telemetry-select;
+    -fx-text-fill: -telemetry-select-text;
+}
+
+.model-control:focused {
+    -fx-border-color: -telemetry-focus;
+}

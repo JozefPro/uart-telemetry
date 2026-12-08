@@ -1,0 +1,6 @@
+/target/
+/recordings/
+/.idea/
+*.iml
+.DS_Store
+Thumbs.db
